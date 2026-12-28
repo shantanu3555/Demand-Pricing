@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data: the raw dataset has its own terms of use, keep it out of the repo
+data/raw/*
+!data/raw/README.md
+data/processed/
+
+# Trained models (rebuilt by the pipeline)
+models/
+
+# Synthetic-data reports are for testing only; real reports are committed
+reports/synthetic/
+
+# Row-level predictions derived from the dataset, and the tuning database
+reports/real/holdout_predictions.parquet
+reports/real/optuna.db

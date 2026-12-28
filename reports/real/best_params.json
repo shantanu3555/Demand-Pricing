@@ -1,0 +1,20 @@
+{
+  "best_wmape_tuning_folds": 0.2781,
+  "default_wmape_tuning_folds": 0.2875,
+  "best_params": {
+    "objective": "poisson",
+    "learning_rate": 0.024723197308631827,
+    "n_estimators": 1000,
+    "num_leaves": 208,
+    "min_child_samples": 18,
+    "colsample_bytree": 0.4092903784833164,
+    "subsample": 0.5942093121701706,
+    "reg_lambda": 0.009402016842095878
+  },
+  "trials": 30,
+  "pruned": 6,
+  "tuning_folds": [
+    "fold_3",
+    "fold_4"
+  ]
+}

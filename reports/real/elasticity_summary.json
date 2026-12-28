@@ -1,0 +1,17 @@
+{
+  "products": 55,
+  "estimated": 54,
+  "usable_for_pricing": 54,
+  "median_elasticity": -1.69,
+  "by_category": {
+    "BAG SNACKS": -1.49,
+    "COLD CEREAL": -1.64,
+    "FROZEN PIZZA": -2.75,
+    "ORAL HYGIENE PRODUCTS": -1.36
+  },
+  "elastic_share": 0.818,
+  "median_ad_lift": 1.36,
+  "median_display_lift": 1.41,
+  "lightgbm_median_elasticity": -1.64,
+  "correlation_with_lightgbm": 0.83
+}

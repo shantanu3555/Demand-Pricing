@@ -1,0 +1,18 @@
+{
+  "raw_rows": 524950,
+  "dropped_missing_keys_or_negative_units": 0,
+  "dropped_missing_or_zero_price": 24,
+  "filled_missing_base_price": 185,
+  "merged_duplicate_rows": 0,
+  "dropped_short_series": 203,
+  "gap_weeks_inserted": 39603,
+  "rows": 559583,
+  "series": 3706,
+  "stores": 77,
+  "products": 55,
+  "weeks": 156,
+  "first_week": "2009-01-14",
+  "last_week": "2012-01-04",
+  "gap_share": 0.0708,
+  "source": "real"
+}

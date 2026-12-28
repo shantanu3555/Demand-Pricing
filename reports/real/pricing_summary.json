@@ -1,0 +1,21 @@
+{
+  "backtest_rows": 63588,
+  "projected_profit_change": 0.1634,
+  "projected_profit_range": [
+    0.1332,
+    0.195
+  ],
+  "projected_revenue_change": -0.0602,
+  "projected_units_change": -0.1865,
+  "recommendations": {
+    "raise: capped at +20%": 29,
+    "markup rule": 16,
+    "inelastic: raise to the cap": 9
+  },
+  "avg_recommended_change": 0.1521,
+  "assumptions": {
+    "cost_ratio": 0.65,
+    "min_margin": 0.1,
+    "max_price_change": 0.2
+  }
+}

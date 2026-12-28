@@ -1,0 +1,19 @@
+{
+  "best_model": "lightgbm_tuned",
+  "best_model_wmape": 0.2766,
+  "best_baseline": "naive_last_week",
+  "best_baseline_wmape": 0.4247,
+  "relative_error_reduction": 0.3487,
+  "holdout_weeks": [
+    130,
+    155
+  ],
+  "holdout_rows": 85278,
+  "shap_share_by_group": {
+    "Sales history": 0.657,
+    "Price": 0.141,
+    "Promotion": 0.089,
+    "Store / product": 0.087,
+    "Calendar": 0.026
+  }
+}
