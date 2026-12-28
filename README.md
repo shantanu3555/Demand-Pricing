@@ -3,9 +3,11 @@
 Forecasts weekly product sales per store, estimates how sensitive demand is to
 price, and recommends the price that maximizes profit within business rules.
 
-![Dashboard](reports/real/figures/15_dashboard.png)
+**[Open the live dashboard](https://demand-pricing-owvat6fy6ro9w9rz93gqvz.streamlit.app/)**
 
-**Try it:** `streamlit run app.py` works straight after installing, with no data download (see [Dashboard](#dashboard)).
+[![Dashboard](reports/real/figures/15_dashboard.png)](https://demand-pricing-owvat6fy6ro9w9rz93gqvz.streamlit.app/)
+
+To run it yourself, `streamlit run app.py` works straight after installing, with no data download (see [Dashboard](#dashboard)).
 
 **Headline results (real data, held-out weeks):**
 - Demand forecast: **27.7% WMAPE**, 35% lower error than the best naive baseline (37% lower in promotion weeks)
