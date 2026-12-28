@@ -12,6 +12,8 @@ Day 2
 Day 3
     python -m src.cli elasticity --source real  # price elasticity per product (+ check vs LightGBM)
     python -m src.cli pricing    --source real  # recommended prices, profit backtest, cost sensitivity
+Day 4
+    python -m src.cli app-data   --source real  # weekly forecast index for the dashboard (app.py)
 
 Use --source synthetic to run everything on generated test data.
 """
@@ -133,10 +135,17 @@ def cmd_charts(args) -> None:
     print(f"Charts redrawn in {config.report_dir(args.source) / 'figures'}")
 
 
+def cmd_app_data(args) -> None:
+    from .dashboard import FORECAST_FILE, build_forecast_index
+
+    index = build_forecast_index(args.source)
+    print(f"Saved {len(index):,} rows to {config.report_dir(args.source) / FORECAST_FILE}")
+
+
 COMMANDS = {
     "prepare": cmd_prepare, "eda": cmd_eda, "baselines": cmd_baselines,
     "models": cmd_models, "tune": cmd_tune, "holdout": cmd_holdout, "charts": cmd_charts,
-    "elasticity": cmd_elasticity, "pricing": cmd_pricing,
+    "elasticity": cmd_elasticity, "pricing": cmd_pricing, "app-data": cmd_app_data,
 }
 
 

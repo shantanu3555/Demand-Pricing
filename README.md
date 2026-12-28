@@ -3,7 +3,9 @@
 Forecasts weekly product sales per store, estimates how sensitive demand is to
 price, and recommends the price that maximizes profit within business rules.
 
-**Status:** Day 3 of 4 done (forecasting, price elasticity, price optimization, profit backtest). Next: interactive dashboard.
+![Dashboard](reports/real/figures/15_dashboard.png)
+
+**Try it:** `streamlit run app.py` works straight after installing, with no data download (see [Dashboard](#dashboard)).
 
 **Headline results (real data, held-out weeks):**
 - Demand forecast: **27.7% WMAPE**, 35% lower error than the best naive baseline (37% lower in promotion weeks)
@@ -58,6 +60,18 @@ python -m src.cli elasticity --source synthetic   # validation against known ela
 python -m pytest
 ```
 
+## Dashboard
+```bash
+streamlit run app.py
+```
+- **Price simulator:** pick a product, move its price, and see projected units, revenue and profit with a 95% range.
+- **All recommendations:** the best price for all 54 products, recalculated when you change the assumed cost or the largest allowed price change.
+- **Demand forecast:** forecast against actual sales over the hold-out weeks.
+
+It runs on the small result files in `reports/real/`, so it needs neither the dataset nor the trained
+model. Weekly sales are shown as an index (100 = average week), not in units.
+`python -m src.cli app-data --source real` rebuilds that index after a new `holdout` run.
+
 ## Assumptions
 The dataset has no product cost, so **unit cost = 65% of the regular price**
 (`COST_RATIO` in [src/config.py](src/config.py)). Pricing rules: at least a 10% margin
@@ -65,6 +79,7 @@ over cost, and within ±20% of the regular price.
 
 ## Project layout
 ```
+app.py           Streamlit dashboard
 src/
   config.py      paths, evaluation windows, business assumptions
   data.py        load + clean -> weekly grid
@@ -78,10 +93,11 @@ src/
   elasticity.py  log-log regressions, shrinkage, LightGBM-implied elasticity
   pricing.py     optimal price under rules, backtest
   optimize.py    runs elasticity + pricing, writes results and charts
+  dashboard.py   calculations behind the dashboard
   eda.py         charts and summary
   plots.py       shared chart style
   cli.py         command line entry point
-tests/           leakage, splits, cleaning, metrics, models, pricing math
+tests/           leakage, splits, cleaning, metrics, models, pricing math, dashboard
 reports/<source>/  charts, CV + hold-out results, tuning trials, elasticities, recommendations
 reports/validation/  synthetic-data check of the elasticity model
 models/<source>/   final LightGBM model (refit on all weeks)
